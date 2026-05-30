@@ -276,11 +276,11 @@ class App:
         self.open_kernelsu_manager()
 
     def is_package_installed(self, package_name: str) -> bool:
-        output = self.capture_run(
+        returncode, output = self.capture_run_no_fail(
             self.adb_args(["shell", f"pm path {package_name} 2>/dev/null"]),
             f"检查 {package_name} 是否已安装",
         )
-        return package_name in output
+        return returncode == 0 and package_name in output
 
     def open_kernelsu_manager(self) -> None:
         if not self.adb_serial:
